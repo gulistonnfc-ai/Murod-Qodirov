@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Murod Qodirov | NFC Vizitka</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #050811;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.26) 0%, transparent 55%),
+        linear-gradient(180deg, #090e1c 0%, #04060b 100%);
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.95) 0%, rgba(7, 11, 20, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-top: 2px solid #38bdf8;
+      border-radius: 22px;
+      padding: 34px 22px 26px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 38px rgba(37, 99, 235, 0.16);
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-wrap {
+      width: 138px;
+      height: 138px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #1d4ed8, #0f172a);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.25);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+      border: 3px solid #090e1c;
+    }
+
+    h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .handle {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-bottom: 26px;
+    }
+
+    .handle span {
+      color: #38bdf8;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn i {
+      font-size: 18px;
+    }
+
+    .btn .arrow {
+      font-size: 12px;
+      color: #64748b;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:hover,
+    .btn:active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .btn:hover .arrow,
+    .btn:active .arrow {
+      color: #38bdf8;
+      transform: translateX(3px);
+    }
+
+    .btn-ig i { color: #f472b6; }
+    .btn-tg i { color: #38bdf8; }
+    .btn-tel i { color: #4ade80; }
+
+    .btn-save {
+      margin-top: 6px;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      border: none;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-save:hover,
+    .btn-save:active {
+      background: linear-gradient(90deg, #0ea5e9, #3b82f6);
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .footer a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer a:hover,
+    .footer a:active {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">NFC // DIGITAL CARD</div>
+
+    <div class="avatar-wrap">
+      <!-- Rasmingizni shu papkaga profile.jpg nomi bilan qo'ying -->
+      <img src="./image.png" alt="Murod Qodirov" class="avatar" />
+    </div>
+
+    <h1>Murod Qodirov</h1>
+    <p class="handle"><span>@</span>qodirovv.murod</p>
+
+    <div class="links">
+      <a class="btn btn-ig" href="https://instagram.com/qodirovv.murod" target="_blank" rel="noopener">
+        <span class="btn-left">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+        </span>
+        <i class="fa-solid fa-chevron-right arrow"></i>
+      </a>
+
+      <a class="btn btn-tg" href="https://t.me/murodqodirovv" target="_blank" rel="noopener">
+        <span class="btn-left">
+          <i class="fa-brands fa-telegram"></i>
+          <span>Telegram</span>
+        </span>
+        <i class="fa-solid fa-chevron-right arrow"></i>
+      </a>
+
+      <a class="btn btn-tel" href="tel:+998911003205">
+        <span class="btn-left">
+          <i class="fa-solid fa-phone"></i>
+          <span>+998 91 100 32 05</span>
+        </span>
+        <i class="fa-solid fa-chevron-right arrow"></i>
+      </a>
+
+      <button class="btn btn-save" type="button" onclick="saveContact()">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>Kontaktga saqlash</span>
+      </button>
+    </div>
+
+    <p class="footer">
+      <a href="https://instagram.com/guliston_nfc" target="_blank" rel="noopener">@guliston_nfc</a> tomonidan
+    </p>
+  </main>
+
+  <script>
+    function saveContact() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Qodirov;Murod;;;",
+        "FN:Murod Qodirov",
+        "TEL;TYPE=CELL:+998911003205",
+        "URL:https://instagram.com/qodirovv.murod",
+        "NOTE:Instagram: @qodirovv.murod | Telegram: @murodqodirovv",
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Murod_Qodirov.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
